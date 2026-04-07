@@ -9,6 +9,14 @@ This is a simple and user-friendly web application designed to calculate **GPA (
 
 ---
 
+## 🔗 Live Demo
+
+👉 Try the application here:  
+https://cgpafinder.netlify.app
+
+---
+
+
 ## 🚀 Features
 
 ### ✅ GPA Calculator
