@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CGPA Calculator</title>
+
+<style>
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --text-main: #1e293b;
+    --border: #e2e8f0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: url("https://static.vecteezy.com/system/resources/thumbnails/002/184/738/small/polygon-black-gold-background-free-vector.jpg") no-repeat center center/cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    position: relative;
+}
+
+/* Dark overlay */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
+}
+
+.container {
+    background: rgba(255,255,255,0.95);
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 0.5fr;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 0.5fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+input, select {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+button {
+    padding: 10px;
+    margin-top: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-add {
+    background: #22c55e;
+    color: white;
+}
+
+.btn-calc {
+    background: var(--primary);
+    color: white;
+}
+.btn-cgpa{
+    background: #22c55e;
+    color: #e2e8f0;
+}
+.top-btn {
+    background: linear-gradient(45deg, #ff5722, #ff9800);
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+    border-radius: 6px;
+}
+
+.result {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--primary);
+   
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>GPA Calculator</h1>
+
+<div class="table-header">
+    <span>Subject</span>
+    <span>Grade</span>
+    <span>Credit</span>
+    <span></span>
+</div>
+
+<div id="subject-list">
+    <div class="input-row">
+        <input type="text" placeholder="Subject">
+        <select>
+            <option>O</option>
+            <option>A+</option>
+            <option>A</option>
+            <option>B+</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+        <input type="number" placeholder="Credit">
+        <button class="delete-btn">❌</button>
+    </div>
+</div>
+
+<button class="btn-add">+ Add Subject</button>
+<button class="btn-calc">Calculate GPA</button>
+<button class="btn-cgpa" onclick="goToCGPA()">CGPA >>></button>
+<div class="result" id="result">GPA: 0.00</div>
+
+</div>
+
+<script>
+
+//////////////////////////////////////
+// ADD SUBJECT
+//////////////////////////////////////
+document.querySelector(".btn-add").addEventListener("click", function () {
+    let container = document.getElementById("subject-list");
+
+    let row = document.createElement("div");
+    row.className = "input-row";
+
+    row.innerHTML = `
+        <input type="text" placeholder="Subject">
+        <select>
+            <option>O</option>
+            <option>A+</option>
+            <option>A</option>
+            <option>B+</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+        <input type="number" placeholder="Credit">
+        <button class="delete-btn">❌</button>
+    `;
+
+    container.appendChild(row);
+});
+
+//////////////////////////////////////
+// REMOVE SUBJECT
+//////////////////////////////////////
+document.getElementById("subject-list").addEventListener("click", function(e) {
+    if (e.target.classList.contains("delete-btn")) {
+        let rows = document.querySelectorAll(".input-row");
+
+        if (rows.length > 1) {
+            e.target.parentElement.remove();
+        } else {
+            alert("At least one subject required!");
+        }
+    }
+});
+
+//////////////////////////////////////
+// CALCULATE CGPA
+//////////////////////////////////////
+document.querySelector(".btn-calc").addEventListener("click", function () {
+
+    let rows = document.querySelectorAll(".input-row");
+
+    let totalCredits = 0;
+    let totalPoints = 0;
+
+    let gradeMap = {
+        "O": 10,
+        "A+": 9,
+        "A": 8,
+        "B+": 7,
+        "B": 6,
+        "C": 5
+    };
+
+    rows.forEach(row => {
+        let grade = row.children[1].value;
+        let credit = parseFloat(row.children[2].value);
+
+        if (!credit) return;
+
+        totalCredits += credit;
+        totalPoints += gradeMap[grade] * credit;
+    });
+
+    let cgpa = totalPoints / totalCredits;
+
+    document.getElementById("result").innerText =
+        "GPA: " + (cgpa ? cgpa.toFixed(2) : "0.00");
+});
+
+</script>
+
+
+<script>
+function goToCGPA() {
+    window.location.href = "cgpa.html";
+}
+</script>
+
+</body>
+</html>

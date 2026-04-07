@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CGPA Calculator</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: url("https://static.vecteezy.com/system/resources/thumbnails/002/184/738/small/polygon-black-gold-background-free-vector.jpg") no-repeat center center/cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 350px;
+    text-align: center;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+input {
+    padding: 8px;
+    width: 100%;
+}
+
+button {
+    padding: 10px;
+    margin-top: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add {
+    background: green;
+    color: white;
+}
+
+.calc {
+    background: blue;
+    color: white;
+}
+
+.delete {
+    background: red;
+    color: white;
+}
+
+.result {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+.top-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #ff5722;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.top-btn:hover {
+    background: #e64a19;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>CGPA Calculator</h2>
+
+<div id="list">
+    <div class="input-row">
+        <input type="number" placeholder="GPA">
+        <input type="number" placeholder="Credits">
+        <button class="delete">❌</button>
+    </div>
+</div>
+
+<button class="add">+ Add Semester</button>
+<button class="calc">Calculate CGPA</button>
+
+<div class="result" id="result">CGPA: 0.00</div>
+
+</div>
+
+<script>
+
+//////////////////////////////////
+// ADD ROW
+//////////////////////////////////
+document.querySelector(".add").onclick = function () {
+    let row = document.createElement("div");
+    row.className = "input-row";
+
+    row.innerHTML = `
+        <input type="number" placeholder="GPA">
+        <input type="number" placeholder="Credits">
+        <button class="delete">❌</button>
+    `;
+
+    document.getElementById("list").appendChild(row);
+};
+
+//////////////////////////////////
+// DELETE ROW
+//////////////////////////////////
+document.getElementById("list").onclick = function(e) {
+    if (e.target.classList.contains("delete")) {
+        let rows = document.querySelectorAll(".input-row");
+
+        if (rows.length > 1) {
+            e.target.parentElement.remove();
+        } else {
+            alert("At least one semester required");
+        }
+    }
+};
+
+//////////////////////////////////
+// CALCULATE CGPA
+//////////////////////////////////
+document.querySelector(".calc").onclick = function () {
+
+    let rows = document.querySelectorAll(".input-row");
+
+    let totalCredits = 0;
+    let totalPoints = 0;
+
+    rows.forEach(row => {
+        let gpa = parseFloat(row.children[0].value);
+        let credit = parseFloat(row.children[1].value);
+
+        if (!gpa || !credit) return;
+
+        totalCredits += credit;
+        totalPoints += gpa * credit;
+    });
+
+    let cgpa = totalPoints / totalCredits;
+
+    document.getElementById("result").innerText =
+        "CGPA: " + (cgpa ? cgpa.toFixed(2) : "0.00");
+};
+
+</script>
+
+</body>
+</html>
